@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kas'in Aja</title>
+    <link rel="icon" href="logo-kasin-aja.png" />
+    <style>
+      :root {
+        --bg: #f3f5f9;
+        --card: #fff;
+        --bd: #e3e7ee;
+        --tx: #111827;
+        --mu: #6b7280;
+        --blue: #2563eb;
+        --blue-bg: #dbeafe;
+        --red: #dc2626;
+        --red-bg: #fee2e2;
+        --gr: #e5e7eb;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--tx);
+        line-height: 1.45;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 16px 14px 60px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+      .mu {
+        color: var(--mu);
+        font-size: 13px;
+      }
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        font: inherit;
+      }
+      input:focus,
+      textarea:focus {
+        outline: 2px solid var(--blue);
+        border-color: transparent;
+      }
+      label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mu);
+        display: block;
+        margin: 8px 0 4px;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        border: 0;
+        border-radius: 8px;
+        padding: 9px 14px;
+        cursor: pointer;
+        background: var(--blue);
+        color: #fff;
+      }
+      button.sec {
+        background: #fff;
+        color: var(--tx);
+        border: 1px solid var(--bd);
+      }
+      button.sm {
+        padding: 5px 9px;
+        font-size: 12px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .grid3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .stat b {
+        display: block;
+        font-size: 20px;
+      }
+      .stat {
+        background: var(--bg);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 12px;
+        color: var(--mu);
+      }
+      /* mata password */
+      input::-ms-reveal,
+      input::-ms-clear {
+        display: none;
+      }
+      input[type='password']::-webkit-credentials-auto-fill-button {
+        visibility: hidden;
+        position: absolute;
+        right: 0;
+      }
+      .pw {
+        position: relative;
+      }
+      .pw input {
+        padding-right: 46px;
+      }
+      .eye {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        background: none;
+        color: var(--mu);
+        border-radius: 8px;
+        z-index: 2;
+      }
+      .eye:hover {
+        background: var(--bg);
+        color: var(--tx);
+      }
+      .eye .sl {
+        display: none;
+      }
+      .eye.on {
+        color: var(--blue);
+      }
+      .eye.on .sl {
+        display: block;
+      }
+      /* auth */
+      #auth {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+      }
+      #auth .card {
+        width: 100%;
+        max-width: 360px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        margin: 12px 0;
+      }
+      .tabs button {
+        flex: 1;
+        background: #fff;
+        color: var(--mu);
+        border: 1px solid var(--bd);
+      }
+      .tabs button.on {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue);
+      }
+      .err {
+        color: var(--red);
+        font-size: 13px;
+        margin-top: 8px;
+        min-height: 18px;
+      }
+      /* minggu */
+      .weeks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .weeks button {
+        padding: 6px 11px;
+        background: #fff;
+        color: var(--tx);
+        border: 1px solid var(--bd);
+      }
+      .weeks button.on {
+        background: var(--blue);
+        color: #fff;
+        border-color: var(--blue);
+      }
+      /* checklist */
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        margin-bottom: 6px;
+        border: 1px solid var(--red-bg);
+        background: #fff8f8;
+      }
+      .item.paid {
+        background: var(--blue-bg);
+        border-color: #bfdbfe;
+      }
+      .item input {
+        width: 20px;
+        height: 20px;
+        flex: none;
+      }
+      .item .nm {
+        flex: 1;
+        font-weight: 600;
+      }
+      .tag {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      .tag.p {
+        background: var(--blue);
+        color: #fff;
+      }
+      .tag.u {
+        background: var(--red);
+        color: #fff;
+      }
+      /* tabel */
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--bd);
+        text-align: center;
+        white-space: nowrap;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+        position: sticky;
+        left: 0;
+        background: #fff;
+      }
+      .c {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 26px;
+        height: 22px;
+        border-radius: 6px;
+        font-weight: 700;
+        font-size: 12px;
+      }
+      .c.p {
+        background: var(--blue);
+        color: #fff;
+      }
+      .c.u {
+        background: var(--red);
+        color: #fff;
+      }
+      .c.f {
+        background: var(--gr);
+        color: #9ca3af;
+      }
+      #toast {
+        position: fixed;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #111827;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+      }
+      .i {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .top {
+        background: #fff;
+        border-bottom: 1px solid var(--bd);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .topin {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .logo {
+        height: 40px;
+        width: auto;
+        display: block;
+      }
+      .alogo {
+        width: 100%;
+        max-width: 300px;
+        display: block;
+        margin: 0 auto 6px;
+      }
+      .usr {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--bg);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        max-width: 150px;
+      }
+      .chip span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .ib {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        background: var(--bg);
+        color: var(--mu);
+        border: 1px solid var(--bd);
+      }
+      .nav {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        gap: 4px;
+        padding: 0 10px 8px;
+        overflow-x: auto;
+      }
+      .nv {
+        background: none;
+        color: var(--mu);
+        padding: 8px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+        border-radius: 10px;
+      }
+      .nv.on {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+      .info {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      h2 .i {
+        color: var(--blue);
+      }
+      .dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin: 0 4px 0 10px;
+        vertical-align: middle;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.5);
+        display: grid;
+        place-items: center;
+        padding: 14px;
+        z-index: 50;
+      }
+      .mbox {
+        width: 100%;
+        max-width: 720px;
+        max-height: 92vh;
+        overflow: auto;
+      }
+      .acct {
+        background: var(--blue-bg);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 22px;
+        color: var(--blue);
+        word-break: break-all;
+      }
+      .chip {
+        cursor: pointer;
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+  </head>
+  <body>
+    <script>
+      window.addEventListener('error', function (e) {
+        var b = document.getElementById('jserr');
+        if (!b) {
+          b = document.createElement('div');
+          b.id = 'jserr';
+          b.style.cssText =
+            'position:fixed;top:0;left:0;right:0;background:#b91c1c;color:#fff;padding:8px 12px;font:13px system-ui;z-index:99';
+          document.body.appendChild(b);
+        }
+        b.textContent = 'Error JS: ' + e.message + ' (baris ' + e.lineno + ')';
+      });
+    </script>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </symbol>
+        <symbol id="i-task" viewBox="0 0 24 24">
+          <polyline points="9 11 12 14 22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24">
+          <line x1="12" y1="20" x2="12" y2="10" />
+          <line x1="18" y1="20" x2="18" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="16" />
+        </symbol>
+        <symbol id="i-cart" viewBox="0 0 24 24">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </symbol>
+        <symbol id="i-file" viewBox="0 0 24 24">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+          />
+        </symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </symbol>
+        <symbol id="i-down" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+          <line x1="12" y1="5" x2="12" y2="19" />
+          <line x1="5" y1="12" x2="19" y2="12" />
+        </symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24">
+          <polyline points="3 6 5 6 21 6" />
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+          <path d="M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </symbol>
+        <symbol id="i-save" viewBox="0 0 24 24">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+          <polyline points="17 21 17 13 7 13 7 21" />
+          <polyline points="7 3 7 8 15 8" />
+        </symbol>
+        <symbol id="i-table" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <line x1="3" y1="9" x2="21" y2="9" />
+          <line x1="3" y1="15" x2="21" y2="15" />
+          <line x1="9" y1="3" x2="9" y2="21" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- LOGIN -->
+    <div id="auth">
+      <div class="card">
+        <img class="alogo" src="logo-kasin-aja.png" alt="Kas'in Aja" />
+        <div class="tabs">
+          <button id="tabIn" class="on">Masuk</button><button id="tabUp">Daftar</button>
+        </div>
+        <label for="u">Username</label><input id="u" autocomplete="username" />
+        <label for="p">Password</label>
+        <div class="pw">
+          <input id="p" type="password" autocomplete="current-password" /><button
+            type="button"
+            class="eye"
+            data-t="p"
+            aria-label="Tampilkan password"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+              <circle cx="12" cy="12" r="3" />
+              <line class="sl" x1="3" y1="3" x2="21" y2="21" />
+            </svg>
+          </button>
+        </div>
+        <div id="p2box" hidden>
+          <label for="p2">Ulangi password</label>
+          <div class="pw">
+            <input id="p2" type="password" autocomplete="new-password" /><button
+              type="button"
+              class="eye"
+              data-t="p2"
+              aria-label="Tampilkan password"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                <circle cx="12" cy="12" r="3" />
+                <line class="sl" x1="3" y1="3" x2="21" y2="21" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="err" id="err"></div>
+        <button id="go" style="width: 100%; margin-top: 6px">Masuk</button>
+      </div>
+    </div>
+
+    <!-- APLIKASI -->
+    <div id="app" hidden>
+      <header class="top">
+        <div class="topin">
+          <img class="logo" src="logo-kasin-aja.png" alt="Kas'in Aja" />
+          <div class="usr">
+            <span class="chip"
+              ><svg class="i"><use href="#i-user" /></svg><span id="who"></span
+            ></span>
+            <button class="ib" id="out" title="Keluar" aria-label="Keluar">
+              <svg class="i"><use href="#i-logout" /></svg>
+            </button>
+          </div>
+        </div>
+        <nav class="nav">
+          <button class="nv on" data-v="kas">
+            <svg class="i"><use href="#i-task" /></svg>Kas Mingguan
+          </button>
+          <button class="nv" data-v="hasil">
+            <svg class="i"><use href="#i-chart" /></svg>Hasil &amp; Rekap
+          </button>
+          <button class="nv" data-v="belanja">
+            <svg class="i"><use href="#i-cart" /></svg>Pengeluaran
+          </button>
+          <button class="nv" data-v="laporan">
+            <svg class="i"><use href="#i-file" /></svg>Laporan
+          </button>
+          <button class="nv" data-v="set">
+            <svg class="i"><use href="#i-gear" /></svg>Pengaturan
+          </button>
+          <button class="nv" data-v="akun">
+            <svg class="i"><use href="#i-user" /></svg>Akun
+          </button>
+        </nav>
+      </header>
+
+      <main class="wrap">
+        <div class="info">
+          <b id="title" style="font-size: 17px"></b
+          ><span class="mu"><span id="sub"></span> &middot; <span id="saveState"></span></span>
+        </div>
+
+        <section class="view" data-v="kas">
+          <div class="grid3" style="margin-bottom: 14px">
+            <div class="stat">Terkumpul<b id="sCol">Rp 0</b></div>
+            <div class="stat">
+              Kurang (s/d hari ini)<b id="sLack" style="color: var(--red)">Rp 0</b>
+            </div>
+            <div class="stat">Lunas hari ini<b id="sPaid">0/0</b></div>
+          </div>
+          <div class="card" style="margin-bottom: 14px">
+            <h2>
+              <svg class="i"><use href="#i-task" /></svg>Pilih hari / minggu ke-
+            </h2>
+            <div class="weeks" id="weeks"></div>
+            <p class="mu" style="margin-top: 8px">
+              Klik angkanya untuk pindah hari/minggu. Jumlahnya diatur di menu Pengaturan.
+            </p>
+          </div>
+          <div class="card">
+            <div class="row" style="justify-content: space-between; margin-bottom: 10px">
+              <h2 style="margin: 0">
+                <svg class="i"><use href="#i-check" /></svg>Centang yang bayar &middot;
+                <span id="wkLbl"></span>
+              </h2>
+              <button class="sec sm" id="all">Pilih semua yang belum</button>
+            </div>
+            <div id="list"></div>
+            <button id="acc" style="width: 100%; margin-top: 8px"></button>
+            <p class="mu" style="margin-top: 6px">
+              Yang tidak dicentang tetap berstatus belum bayar (merah). Waktu pembayaran dicatat
+              saat ACC ditekan.
+            </p>
+          </div>
+        </section>
+
+        <section class="view" data-v="hasil" hidden>
+          <div class="card" style="margin-bottom: 14px">
+            <h2>
+              <svg class="i"><use href="#i-chart" /></svg>Hasil &amp; Kurang
+              <span class="mu" id="hkLbl"></span>
+            </h2>
+            <div class="grid3" style="grid-template-columns: repeat(auto-fit, minmax(125px, 1fr))">
+              <div class="stat">Target<b id="hT"></b></div>
+              <div class="stat">Terkumpul<b id="hC" style="color: var(--blue)"></b></div>
+              <div class="stat">Kurang<b id="hK" style="color: var(--red)"></b></div>
+              <div class="stat">Pengeluaran<b id="hE"></b></div>
+              <div class="stat">Sisa kas<b id="hS"></b></div>
+            </div>
+            <p class="mu" id="hExp" style="margin: 8px 0"></p>
+            <div class="scroll"><table id="per"></table></div>
+          </div>
+          <div class="card">
+            <h2>
+              <svg class="i"><use href="#i-table" /></svg>Rekap semua minggu
+            </h2>
+            <div class="scroll"><table id="grid"></table></div>
+            <p class="mu" style="margin-top: 8px">
+              <span class="dot" style="background: var(--blue); margin-left: 0"></span>sudah
+              bayar<span class="dot" style="background: var(--red)"></span>belum bayar<span
+                class="dot"
+                style="background: var(--gr)"
+              ></span
+              >belum berjalan
+            </p>
+          </div>
+        </section>
+
+        <section class="view" data-v="belanja" hidden>
+          <div class="card">
+            <h2>
+              <svg class="i"><use href="#i-cart" /></svg>Pengeluaran kas
+            </h2>
+            <div class="row">
+              <input id="eName" placeholder="Nama barang" style="flex: 2; min-width: 140px" />
+              <input
+                id="ePrice"
+                type="number"
+                min="0"
+                placeholder="Harga satuan"
+                style="flex: 1; min-width: 110px"
+              />
+              <input id="eQty" type="number" min="1" value="1" style="width: 70px" title="Jumlah" />
+              <button id="eAdd">
+                <svg class="i"><use href="#i-plus" /></svg>Catat
+              </button>
+            </div>
+            <div class="scroll" style="margin-top: 10px"><table id="exp"></table></div>
+            <label for="mode">Cara membagi pengeluaran ke mahasiswa</label>
+            <select id="mode">
+              <option value="rata">Bagi rata (sama rata semua mahasiswa)</option>
+              <option value="prop">Sesuai kas yang sudah dibayar (proporsional)</option>
+            </select>
+            <p class="mu" id="modeHelp" style="margin-top: 6px"></p>
+          </div>
+        </section>
+
+        <section class="view" data-v="laporan" hidden>
+          <div class="card">
+            <div class="row" style="justify-content: space-between; margin-bottom: 10px">
+              <h2 style="margin: 0">
+                <svg class="i"><use href="#i-file" /></svg>Laporan transaksi
+              </h2>
+              <button id="exBtn">
+                <svg class="i"><use href="#i-down" /></svg>Ekspor
+              </button>
+            </div>
+            <div class="scroll"><table id="log"></table></div>
+          </div>
+        </section>
+
+        <section class="view" data-v="set" hidden>
+          <div class="card" style="margin-bottom: 14px">
+            <h2>
+              <svg class="i"><use href="#i-gear" /></svg>Data kelas
+            </h2>
+            <label for="sKelas">Nama kelas / kegiatan</label><input id="sKelas" />
+            <div class="row">
+              <div style="flex: 1">
+                <label for="sNom">Kas per minggu (Rp)</label
+                ><input id="sNom" type="number" min="0" step="500" />
+              </div>
+              <div style="flex: 1">
+                <label for="sWk">Jumlah hari/minggu (maks 20)</label
+                ><input id="sWk" type="number" min="1" max="20" />
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row" style="justify-content: space-between">
+              <h2 style="margin: 0">
+                <svg class="i"><use href="#i-users" /></svg>Daftar mahasiswa
+              </h2>
+              <span class="mu" id="cnt"></span>
+            </div>
+            <label for="sNames">Satu nama per baris, tanpa batas jumlah</label>
+            <textarea id="sNames" rows="10"></textarea>
+            <button id="saveSetup" style="margin-top: 12px">
+              <svg class="i"><use href="#i-save" /></svg>Simpan pengaturan
+            </button>
+          </div>
+        </section>
+
+        <section class="view" data-v="akun" hidden>
+          <div class="card" style="margin-bottom: 14px">
+            <h2>
+              <svg class="i"><use href="#i-user" /></svg>Akun saya
+            </h2>
+            <p class="mu">Username kamu. Catat atau screenshot supaya tidak lupa:</p>
+            <div class="acct"><b id="aUser"></b></div>
+            <div class="row" style="margin-top: 10px">
+              <button class="sec" id="aCopy">Salin username</button>
+              <button id="aCard">
+                <svg class="i"><use href="#i-down" /></svg>Simpan kartu akun (gambar)
+              </button>
+            </div>
+            <p class="mu" style="margin-top: 8px">
+              Kartu hanya berisi username. Password tidak pernah ditampilkan.
+            </p>
+          </div>
+          <div class="card" style="margin-bottom: 14px">
+            <h2>
+              <svg class="i"><use href="#i-gear" /></svg>Ganti username
+            </h2>
+            <label for="nU">Username baru</label><input id="nU" autocomplete="off" />
+            <div class="err" id="nUMsg"></div>
+            <button id="nUBtn">
+              <svg class="i"><use href="#i-save" /></svg>Simpan username
+            </button>
+          </div>
+          <div class="card">
+            <h2>
+              <svg class="i"><use href="#i-gear" /></svg>Ganti password
+            </h2>
+            <label for="cp">Password saat ini</label>
+            <div class="pw">
+              <input id="cp" type="password" autocomplete="current-password" /><button
+                type="button"
+                class="eye"
+                data-t="cp"
+                aria-label="Tampilkan password"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <line class="sl" x1="3" y1="3" x2="21" y2="21" />
+                </svg>
+              </button>
+            </div>
+            <label for="np">Password baru (min. 6 karakter)</label>
+            <div class="pw">
+              <input id="np" type="password" autocomplete="new-password" /><button
+                type="button"
+                class="eye"
+                data-t="np"
+                aria-label="Tampilkan password"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <line class="sl" x1="3" y1="3" x2="21" y2="21" />
+                </svg>
+              </button>
+            </div>
+            <label for="np2">Ulangi password baru</label>
+            <div class="pw">
+              <input id="np2" type="password" autocomplete="new-password" /><button
+                type="button"
+                class="eye"
+                data-t="np2"
+                aria-label="Tampilkan password"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <line class="sl" x1="3" y1="3" x2="21" y2="21" />
+                </svg>
+              </button>
+            </div>
+            <div class="err" id="nPMsg"></div>
+            <button id="nPBtn">
+              <svg class="i"><use href="#i-save" /></svg>Simpan password
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modal" class="modal" hidden>
+      <div class="card mbox">
+        <div class="row" style="justify-content: space-between; margin-bottom: 10px">
+          <h2 style="margin: 0">
+            <svg class="i"><use href="#i-down" /></svg>Ekspor data
+          </h2>
+          <button class="ib" id="mx" aria-label="Tutup">
+            <svg class="i"><use href="#i-x" /></svg>
+          </button>
+        </div>
+        <div class="weeks" id="exTabs"></div>
+        <div class="scroll" style="max-height: 48vh; margin: 12px 0">
+          <table id="exPrev"></table>
+        </div>
+        <div class="row">
+          <button id="exXls">
+            <svg class="i"><use href="#i-table" /></svg>Unduh Excel (tabel rapi)
+          </button>
+          <button class="sec" id="exCsv">
+            <svg class="i"><use href="#i-down" /></svg>Unduh CSV
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" hidden></div>
+
+    <script>
+      /* ===== KONFIGURASI SUPABASE (WAJIB DIISI) =====
+         Ambil di dashboard Supabase: tombol "Connect" (atas) atau Settings > API Keys
+         - Project URL     -> SUPABASE_URL
+         - Publishable key -> SUPABASE_KEY  (diawali sb_publishable_ ; aman ditaruh di sini,
+                              data dilindungi aturan RLS di database) */
+      const SUPABASE_URL = 'https://sytkkrdbffgbnreljdjf.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_n7C3W4FmTXS_eCIEhM7FZA_0_qyYF2R';
+
+      const ic = (n, z = 16) =>
+        `<svg class="i" style="width:${z}px;height:${z}px"><use href="#i-${n}"/></svg>`;
+      const $ = (s) => document.querySelector(s),
+        LS = (() => {
+          try {
+            const k = '__kas_t';
+            localStorage.setItem(k, '1');
+            localStorage.removeItem(k);
+            return localStorage;
+          } catch (e) {
+            const m = {};
+            return {
+              mem: true,
+              getItem: (k) => (k in m ? m[k] : null),
+              setItem: (k, v) => {
+                m[k] = String(v);
+              },
+              removeItem: (k) => {
+                delete m[k];
+              },
+            };
+          }
+        })(),
+        MAXW = 20;
+      const rp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+      const fmtT = (iso) =>
+        new Date(iso).toLocaleString('id-ID', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+      const el = (t, c, x) => {
+        const e = document.createElement(t);
+        if (c) e.className = c;
+        if (x != null) e.textContent = x;
+        return e;
+      };
+      function toast(m) {
+        const t = $('#toast');
+        t.textContent = m;
+        t.hidden = false;
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => (t.hidden = true), 2200);
+      }
+
+      /* ===== LOGIN (per perangkat; lihat catatan di penjelasan) ===== */
+      let username = '',
+        saveTimer = null,
+        mode = 'in',
+        me = null,
+        D = null,
+        cur = 1,
+        draft = new Set();
+      function setMode(m) {
+        mode = m;
+        $('#tabIn').classList.toggle('on', m === 'in');
+        $('#tabUp').classList.toggle('on', m === 'up');
+        $('#p2box').hidden = m === 'in';
+        $('#go').textContent = m === 'in' ? 'Masuk' : 'Buat akun';
+        $('#err').textContent = '';
+        hidePw();
+      }
+      document.querySelectorAll('.eye').forEach((b) => {
+        b.addEventListener('mousedown', (e) => e.preventDefault());
+        b.addEventListener('click', () => {
+          const i = $('#' + b.dataset.t),
+            show = i.type === 'password';
+          i.type = show ? 'text' : 'password';
+          b.classList.toggle('on', show);
+          b.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+        });
+      });
+      function hidePw() {
+        document.querySelectorAll('.eye').forEach((b) => {
+          $('#' + b.dataset.t).type = 'password';
+          b.classList.remove('on');
+          b.setAttribute('aria-label', 'Tampilkan password');
+        });
+      }
+      $('#tabIn').onclick = () => setMode('in');
+      $('#tabUp').onclick = () => setMode('up');
+      /* ===== SUPABASE: LOGIN & DAFTAR ===== */
+      const configured = !SUPABASE_URL.startsWith('ISI_') && !SUPABASE_KEY.startsWith('ISI_');
+      const sb =
+        configured && window.supabase
+          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+          : null;
+      const USER_RE = /^[a-z0-9_.-]{3,20}$/;
+      const USER_MSG =
+        'Username 3–20 karakter: huruf kecil, angka, titik, strip (-), garis bawah (_)';
+      const NOT_READY =
+        'Database belum disambungkan. Isi SUPABASE_URL dan SUPABASE_KEY di bagian atas script index.html.';
+
+      function friendly(e) {
+        const m = (e && e.message) || String(e);
+        if (/Failed to fetch|NetworkError|Load failed/i.test(m))
+          return 'Tidak bisa terhubung ke database. Periksa internet kamu.';
+        if ((e && e.code === '23505') || /duplicate key/i.test(m)) return 'Username sudah dipakai';
+        if (/rate limit/i.test(m))
+          return 'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.';
+        if (/at least 6/i.test(m)) return 'Password minimal 6 karakter';
+        return m;
+      }
+      const newId = () =>
+        crypto.randomUUID
+          ? crypto.randomUUID()
+          : Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+      /* Setelah login: ambil username + data kas milik akun ini */
+      async function start(user) {
+        me = user.id;
+        const [prof, row] = await Promise.all([
+          sb.from('profiles').select('username').eq('id', me).single(),
+          sb.from('kas_data').select('data').eq('user_id', me).maybeSingle(),
+        ]);
+        if (prof.error) throw prof.error;
+        if (row.error) throw row.error;
+        username = prof.data.username;
+        D = Object.assign(blank(), row.data ? row.data.data : {});
+        enter();
+      }
+
+      $('#go').onclick = async () => {
+        const err = $('#err'),
+          btn = $('#go'),
+          u = $('#u').value.trim().toLowerCase(),
+          p = $('#p').value;
+        if (!sb) return (err.textContent = NOT_READY);
+        if (!USER_RE.test(u)) return (err.textContent = USER_MSG);
+        if (p.length < 6) return (err.textContent = 'Password minimal 6 karakter');
+        btn.disabled = true;
+        err.textContent = '';
+        try {
+          if (mode === 'up') {
+            if (p !== $('#p2').value) throw new Error('Password tidak sama');
+            const taken = await sb.rpc('username_taken', { p_username: u });
+            if (taken.error) throw taken.error;
+            if (taken.data) throw new Error('Username sudah dipakai');
+            const r = await sb.auth.signUp({
+              email: newId() + '@kasin-aja.app',
+              password: p,
+              options: { data: { username: u } },
+            });
+            if (r.error) throw r.error;
+            if (!r.data.session)
+              throw new Error(
+                'Akun dibuat, tapi belum bisa masuk. Matikan "Confirm email" di Supabase (Authentication > Sign In / Providers > Email).',
+              );
+            await start(r.data.session.user);
+          } else {
+            const em = await sb.rpc('login_email', { p_username: u });
+            if (em.error) throw em.error;
+            if (!em.data) throw new Error('Username atau password salah');
+            const r = await sb.auth.signInWithPassword({ email: em.data, password: p });
+            if (r.error) throw new Error('Username atau password salah');
+            await start(r.data.user);
+          }
+        } catch (e) {
+          err.textContent = friendly(e);
+        } finally {
+          btn.disabled = false;
+        }
+      };
+      ['#u', '#p', '#p2'].forEach((s) =>
+        $(s).addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') $('#go').click();
+        }),
+      );
+      $('#out').onclick = async () => {
+        if (saveTimer) await flushSave();
+        if (sb) await sb.auth.signOut();
+        location.reload();
+      };
+
+      /* ===== NAVIGASI ===== */
+      const accLbl = () => ic('check') + ' ACC & Simpan' + (draft.size ? ` (${draft.size})` : '');
+      function show(v) {
+        document.querySelectorAll('.view').forEach((x) => (x.hidden = x.dataset.v !== v));
+        document
+          .querySelectorAll('.nv')
+          .forEach((x) => x.classList.toggle('on', x.dataset.v === v));
+        if (v === 'set') cntNames();
+        scrollTo(0, 0);
+      }
+      document.querySelectorAll('.nv').forEach((b) => (b.onclick = () => show(b.dataset.v)));
+      const cntNames = () =>
+        ($('#cnt').textContent =
+          new Set(
+            $('#sNames')
+              .value.split('\n')
+              .map((x) => x.trim())
+              .filter(Boolean),
+          ).size + ' nama');
+      $('#sNames').oninput = cntNames;
+
+      /* ===== DATA ===== */
+      const blank = () => ({
+        kelas: 'Kas Kelas',
+        nominal: 5000,
+        weeks: 16,
+        members: [],
+        pay: {},
+        exp: [],
+        mode: 'rata',
+      });
+      /* ===== SIMPAN KE DATABASE (otomatis, ditunda 0,5 detik) ===== */
+      function setSaveState(text, bad) {
+        const e = $('#saveState');
+        e.textContent = text;
+        e.style.color = bad ? 'var(--red)' : '';
+      }
+      function save() {
+        setSaveState('Menyimpan…');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(flushSave, 500);
+      }
+      async function flushSave() {
+        clearTimeout(saveTimer);
+        saveTimer = null;
+        if (!sb || !me) return;
+        const { error } = await sb
+          .from('kas_data')
+          .upsert({ user_id: me, data: D, updated_at: new Date().toISOString() });
+        if (error) {
+          setSaveState('Gagal menyimpan', true);
+          toast('Gagal menyimpan ke database: ' + friendly(error));
+        } else setSaveState('Tersimpan di database');
+      }
+      window.addEventListener('pagehide', () => {
+        if (saveTimer) flushSave();
+      });
+
+      function enter() {
+        cur = 1;
+        $('#auth').hidden = true;
+        $('#app').hidden = false;
+        $('#who').textContent = username;
+        $('#aUser').textContent = username;
+        fillSetup();
+        render();
+        setSaveState('Tersimpan di database');
+        show(D.members.length ? 'kas' : 'set');
+      }
+      const key = (id, w) => id + '_' + w,
+        paid = (id, w) => D.pay[key(id, w)];
+
+      /* ===== PENGATURAN ===== */
+      function fillSetup() {
+        $('#sKelas').value = D.kelas;
+        $('#sNom').value = D.nominal;
+        $('#sWk').value = D.weeks;
+        $('#sNames').value = D.members.map((m) => m.name).join('\n');
+      }
+      $('#saveSetup').onclick = () => {
+        const names = [
+          ...new Set(
+            $('#sNames')
+              .value.split('\n')
+              .map((s) => s.trim())
+              .filter(Boolean),
+          ),
+        ];
+        const wk = Math.min(MAXW, Math.max(1, +$('#sWk').value || 16)),
+          nom = Math.max(0, +$('#sNom').value || 0);
+        const old = Object.fromEntries(D.members.map((m) => [m.name, m]));
+        D.members = names.map(
+          (n) =>
+            old[n] || {
+              id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+              name: n,
+            },
+        );
+        const ids = new Set(D.members.map((m) => m.id));
+        for (const k in D.pay)
+          if (!ids.has(k.split('_')[0]) || +k.split('_')[1] > wk) delete D.pay[k];
+        D.kelas = $('#sKelas').value.trim() || 'Kas Kelas';
+        D.nominal = nom;
+        D.weeks = wk;
+        cur = Math.min(cur, wk);
+        draft.clear();
+        save();
+        render();
+        toast('Pengaturan disimpan');
+      };
+
+      /* ===== AKSI ===== */
+      $('#acc').onclick = () => {
+        if (!draft.size) return toast('Belum ada yang dicentang');
+        const t = new Date().toISOString();
+        draft.forEach((id) => {
+          D.pay[key(id, cur)] = { t, amt: D.nominal };
+        });
+        const n = draft.size;
+        draft.clear();
+        save();
+        render();
+        toast(n + ' pembayaran di-ACC & disimpan');
+      };
+      $('#all').onclick = () => {
+        D.members.forEach((m) => {
+          if (!paid(m.id, cur)) draft.add(m.id);
+        });
+        render();
+      };
+
+      /* ===== RENDER ===== */
+      function render() {
+        $('#title').textContent = D.kelas;
+        $('#sub').textContent =
+          `${D.members.length} mahasiswa · ${rp(D.nominal)}/minggu · ${D.weeks} minggu`;
+        // minggu
+        const wb = $('#weeks');
+        wb.innerHTML = '';
+        for (let w = 1; w <= D.weeks; w++) {
+          const b = el('button', w === cur ? 'on' : '', w);
+          b.onclick = () => {
+            cur = w;
+            draft.clear();
+            render();
+          };
+          wb.append(b);
+        }
+        $('#wkLbl').textContent = 'Minggu ' + cur;
+        // checklist
+        const L = $('#list');
+        L.innerHTML = '';
+        if (!D.members.length)
+          L.append(el('p', 'mu', 'Buka “Pengaturan” di bawah dan masukkan daftar nama dulu.'));
+        D.members.forEach((m, i) => {
+          const p = paid(m.id, cur),
+            r = el('div', 'item' + (p ? ' paid' : ''));
+          if (p) {
+            r.append(el('span', 'mu', i + 1 + '.'));
+          } else {
+            const c = document.createElement('input');
+            c.type = 'checkbox';
+            c.checked = draft.has(m.id);
+            c.onchange = () => {
+              c.checked ? draft.add(m.id) : draft.delete(m.id);
+              $('#acc').innerHTML = accLbl();
+            };
+            r.append(c);
+          }
+          const n = el('div', 'nm', m.name);
+          if (p) n.append(el('div', 'mu', 'Dibayar ' + fmtT(p.t)));
+          r.append(n, el('span', 'tag ' + (p ? 'p' : 'u'), p ? 'Sudah bayar' : 'Belum bayar'));
+          if (p) {
+            const x = el('button', 'sec sm', 'Batalkan');
+            x.onclick = () => {
+              if (confirm('Batalkan pembayaran ' + m.name + ' minggu ' + cur + '?')) {
+                delete D.pay[key(m.id, cur)];
+                save();
+                render();
+              }
+            };
+            r.append(x);
+          }
+          L.append(r);
+        });
+        $('#acc').innerHTML = accLbl();
+        // statistik
+        let col = 0,
+          cnt = 0,
+          wkPaid = 0;
+        D.members.forEach((m) => {
+          for (let w = 1; w <= D.weeks; w++) {
+            const p = paid(m.id, w);
+            if (p) {
+              col += p.amt;
+              if (w <= cur) cnt += p.amt;
+            }
+          }
+          if (paid(m.id, cur)) wkPaid++;
+        });
+        $('#sCol').textContent = rp(col);
+        $('#sLack').textContent = rp(Math.max(0, D.members.length * cur * D.nominal - cnt));
+        $('#sPaid').textContent = `${wkPaid}/${D.members.length}`;
+        // rekap
+        const g = $('#grid');
+        g.innerHTML = '';
+        const hr = g.insertRow();
+        ['Nama', ...Array.from({ length: D.weeks }, (_, i) => i + 1), 'Total'].forEach((h, i) => {
+          const th = el('th', '', h);
+          if (i && i <= D.weeks) {
+            th.style.cursor = 'pointer';
+            th.onclick = () => {
+              cur = i;
+              draft.clear();
+              render();
+            };
+          }
+          hr.append(th);
+        });
+        D.members.forEach((m) => {
+          const r = g.insertRow();
+          r.insertCell().textContent = m.name;
+          let tot = 0;
+          for (let w = 1; w <= D.weeks; w++) {
+            const p = paid(m.id, w),
+              c = r.insertCell(),
+              s = el('span', 'c ' + (p ? 'p' : w <= cur ? 'u' : 'f'));
+            s.innerHTML = p ? ic('check', 13) : w <= cur ? ic('x', 13) : '–';
+            if (p) tot += p.amt;
+            c.append(s);
+          }
+          r.insertCell().textContent = rp(tot);
+        });
+        // hasil & kurang
+        const c = calc();
+        $('#hkLbl').textContent = '(sampai minggu ke-' + cur + ')';
+        $('#hT').textContent = rp(c.tgt);
+        $('#hC').textContent = rp(c.tp);
+        $('#hK').textContent = rp(c.per.reduce((a, x) => a + x.kurang, 0));
+        $('#hE').textContent = rp(c.expT);
+        const sisa = c.tp - c.expT;
+        $('#hS').textContent = rp(sisa);
+        $('#hS').style.color = sisa < 0 ? 'var(--red)' : 'var(--tx)';
+        $('#hExp').textContent =
+          `Hitungan: ${c.N} mahasiswa × ${rp(D.nominal)} × ${cur} minggu = ${rp(c.tgt)} (per mahasiswa ${rp(cur * D.nominal)}).` +
+          (sisa < 0 ? ` Peringatan: pengeluaran melebihi kas terkumpul sebesar ${rp(-sisa)}.` : '');
+        const pt = $('#per');
+        pt.innerHTML = '';
+        const ph = pt.insertRow();
+        ['Nama', 'Dibayar', 'Kurang bayar', 'Bagian belanja', 'Sisa kas'].forEach((t) =>
+          ph.append(el('th', '', t)),
+        );
+        c.per.forEach((x) => {
+          const r = pt.insertRow();
+          r.insertCell().textContent = x.name;
+          r.insertCell().textContent = rp(x.pa);
+          const k = r.insertCell();
+          k.textContent = x.kurang ? rp(x.kurang) : 'Lunas';
+          k.style.color = x.kurang ? 'var(--red)' : 'var(--blue)';
+          r.insertCell().textContent = rp(x.share);
+          const z = r.insertCell();
+          z.textContent = x.sisa < 0 ? 'Nambah ' + rp(-x.sisa) : rp(x.sisa);
+          z.style.color = x.sisa < 0 ? 'var(--red)' : 'var(--blue)';
+          z.style.fontWeight = '700';
+        });
+        // pengeluaran
+        $('#mode').value = D.mode;
+        $('#modeHelp').textContent =
+          D.mode === 'prop'
+            ? 'Bagian tiap orang = total belanja × (kas yang ia bayar ÷ total kas terkumpul). Yang bayar lebih banyak menanggung lebih banyak, yang belum bayar tidak ditagih. Jadi pastikan kas terkumpul cukup untuk belanja.'
+            : 'Total belanja dibagi sama rata. Jika bagian seseorang lebih besar dari kas yang sudah ia bayar, kolom “Sisa kas” merah dan menunjukkan berapa yang harus ia tambah (tombok), sehingga orang lain tidak ikut menanggung.';
+        const et = $('#exp');
+        et.innerHTML = '';
+        const eh = et.insertRow();
+        ['Waktu', 'Barang', 'Harga', 'Jml', 'Total', ''].forEach((t) => eh.append(el('th', '', t)));
+        D.exp.forEach((e) => {
+          const r = et.insertRow();
+          r.insertCell().textContent = fmtT(e.t);
+          r.insertCell().textContent = e.name;
+          r.insertCell().textContent = rp(e.price);
+          r.insertCell().textContent = e.qty;
+          r.insertCell().textContent = rp(e.price * e.qty);
+          const d = el('button', 'sec sm');
+          d.innerHTML = ic('trash', 14);
+          d.title = 'Hapus';
+          d.setAttribute('aria-label', 'Hapus');
+          d.onclick = () => {
+            if (confirm('Hapus ' + e.name + '?')) {
+              D.exp = D.exp.filter((z) => z.id !== e.id);
+              save();
+              render();
+            }
+          };
+          r.insertCell().append(d);
+        });
+        if (!D.exp.length) {
+          const r = et.insertRow(),
+            z = r.insertCell();
+          z.colSpan = 6;
+          z.className = 'mu';
+          z.textContent = 'Belum ada pengeluaran.';
+        } else {
+          const r = et.insertRow();
+          const z = r.insertCell();
+          z.colSpan = 4;
+          z.style.fontWeight = '700';
+          z.textContent = 'Total belanja';
+          r.insertCell().textContent = rp(c.expT);
+          r.insertCell();
+        }
+        // laporan
+        const lg = $('#log');
+        lg.innerHTML = '';
+        const h = lg.insertRow();
+        ['Tanggal & Waktu', 'Jenis', 'Keterangan', 'Nominal'].forEach((t) =>
+          h.append(el('th', '', t)),
+        );
+        const rows = logRows();
+        rows.forEach((x) => {
+          const r = lg.insertRow();
+          r.insertCell().textContent = fmtT(x.t);
+          r.insertCell().textContent = x.jenis;
+          r.insertCell().textContent = x.ket;
+          const n = r.insertCell();
+          n.textContent = (x.amt < 0 ? '− ' : '+ ') + rp(Math.abs(x.amt));
+          n.style.color = x.amt < 0 ? 'var(--red)' : 'var(--blue)';
+          n.style.fontWeight = '700';
+        });
+        if (!rows.length) {
+          const r = lg.insertRow(),
+            z = r.insertCell();
+          z.colSpan = 4;
+          z.className = 'mu';
+          z.textContent = 'Belum ada transaksi.';
+        }
+      }
+      function logRows() {
+        const nm = Object.fromEntries(D.members.map((m) => [m.id, m.name]));
+        const a = Object.entries(D.pay).map(([k, v]) => {
+          const [id, w] = k.split('_');
+          return {
+            t: v.t,
+            jenis: 'Pemasukan',
+            ket: (nm[id] || '?') + ' – minggu ' + w,
+            amt: v.amt,
+          };
+        });
+        const b = D.exp.map((e) => ({
+          t: e.t,
+          jenis: 'Pengeluaran',
+          ket: `${e.name} (${e.qty} × ${rp(e.price)})`,
+          amt: -e.price * e.qty,
+        }));
+        return [...a, ...b].sort((x, y) => y.t.localeCompare(x.t));
+      }
+      function calc() {
+        const N = D.members.length,
+          expT = D.exp.reduce((a, e) => a + e.price * e.qty, 0);
+        const per = D.members.map((m) => {
+          let pa = 0,
+            pc = 0;
+          for (let w = 1; w <= D.weeks; w++) {
+            const p = paid(m.id, w);
+            if (p) {
+              pa += p.amt;
+              if (w <= cur) pc += p.amt;
+            }
+          }
+          return { name: m.name, pa, kurang: Math.max(0, cur * D.nominal - pc) };
+        });
+        const tp = per.reduce((a, x) => a + x.pa, 0);
+        per.forEach((x) => {
+          x.share = Math.round(
+            D.mode === 'prop' ? (tp ? (expT * x.pa) / tp : 0) : N ? expT / N : 0,
+          );
+          x.sisa = x.pa - x.share;
+        });
+        return { N, expT, tp, per, tgt: N * cur * D.nominal };
+      }
+      $('#eAdd').onclick = () => {
+        const n = $('#eName').value.trim(),
+          pr = +$('#ePrice').value,
+          q = Math.max(1, +$('#eQty').value || 1);
+        if (!n || !(pr > 0)) return toast('Isi nama barang dan harga');
+        D.exp.push({
+          id: 'e' + Date.now(),
+          t: new Date().toISOString(),
+          name: n,
+          price: pr,
+          qty: q,
+        });
+        $('#eName').value = '';
+        $('#ePrice').value = '';
+        $('#eQty').value = 1;
+        save();
+        render();
+        toast('Pengeluaran dicatat');
+      };
+      $('#mode').onchange = () => {
+        D.mode = $('#mode').value;
+        save();
+        render();
+      };
+
+      /* ===== EKSPOR ===== */
+      function cell(v) {
+        const isStr = typeof v === 'string';
+        v = String(v ?? '');
+        if (isStr && /^[=+\-@]/.test(v)) v = "'" + v;
+        return '"' + v.replace(/"/g, '""') + '"';
+      }
+      function sets() {
+        const c = calc(),
+          wk = Array.from({ length: D.weeks }, (_, i) => 'Minggu ' + (i + 1)),
+          sum = (k) => c.per.reduce((a, x) => a + x[k], 0);
+        const rekap = D.members.map((m) => {
+          let t = 0,
+            tc = 0;
+          const r = [m.name];
+          for (let w = 1; w <= D.weeks; w++) {
+            const p = paid(m.id, w);
+            r.push(p ? 'Bayar' : w <= cur ? 'Belum' : '–');
+            if (p) {
+              t += p.amt;
+              if (w <= cur) tc += p.amt;
+            }
+          }
+          r.push(t, Math.max(0, cur * D.nominal - tc));
+          return r;
+        });
+        return {
+          rekap: { t: 'Rekap', rows: [['Nama', ...wk, 'Total Bayar', 'Tunggakan'], ...rekap] },
+          hasil: {
+            t: 'Hasil & Kurang',
+            rows: [
+              ['Nama', 'Dibayar', 'Kurang bayar', 'Bagian belanja', 'Sisa kas'],
+              ...c.per.map((x) => [x.name, x.pa, x.kurang, x.share, x.sisa]),
+              ['TOTAL', c.tp, sum('kurang'), c.expT, c.tp - c.expT],
+            ],
+          },
+          belanja: {
+            t: 'Pengeluaran',
+            rows: [
+              ['Waktu', 'Barang', 'Harga', 'Jumlah', 'Total'],
+              ...D.exp.map((e) => [fmtT(e.t), e.name, e.price, e.qty, e.price * e.qty]),
+              ['', '', '', 'TOTAL', c.expT],
+            ],
+          },
+          laporan: {
+            t: 'Laporan',
+            rows: [
+              ['Tanggal & Waktu', 'Jenis', 'Keterangan', 'Nominal'],
+              ...logRows().map((x) => [fmtT(x.t), x.jenis, x.ket, x.amt]),
+            ],
+          },
+        };
+      }
+      let exKey = 'rekap';
+      function drawEx() {
+        const S = sets(),
+          tb = $('#exTabs');
+        tb.innerHTML = '';
+        Object.entries(S).forEach(([k, v]) => {
+          const b = el('button', k === exKey ? 'on' : '', v.t);
+          b.onclick = () => {
+            exKey = k;
+            drawEx();
+          };
+          tb.append(b);
+        });
+        const t = $('#exPrev');
+        t.innerHTML = '';
+        S[exKey].rows.forEach((r, i) => {
+          const row = t.insertRow();
+          r.forEach((v) => {
+            const c = document.createElement(i ? 'td' : 'th');
+            c.textContent = typeof v === 'number' ? rp(v) : v;
+            row.append(c);
+          });
+        });
+      }
+      $('#exBtn').onclick = () => {
+        $('#modal').hidden = false;
+        drawEx();
+      };
+      $('#mx').onclick = () => ($('#modal').hidden = true);
+      $('#modal').onclick = (e) => {
+        if (e.target.id === 'modal') $('#modal').hidden = true;
+      };
+      const fname = () => 'kasin-aja_' + exKey + '_' + new Date().toISOString().slice(0, 10);
+      function dlFile(name, mime, txt) {
+        const a = el('a');
+        a.href = URL.createObjectURL(new Blob([txt], { type: mime }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+      $('#exCsv').onclick = () =>
+        dlFile(
+          fname() + '.csv',
+          'text/csv;charset=utf-8',
+          '\ufeff' +
+            sets()
+              [exKey].rows.map((r) => r.map(cell).join(','))
+              .join('\r\n'),
+        );
+      $('#exXls').onclick = () => {
+        const S = sets()[exKey],
+          esc = (v) =>
+            String(v ?? '').replace(
+              /[&<>]/g,
+              (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[m],
+            );
+        const body = S.rows
+          .map((r, i) => {
+            const t = i ? 'td' : 'th',
+              st = i ? '' : 'background:#1e88e5;color:#ffffff;font-weight:bold;';
+            return (
+              '<tr>' +
+              r
+                .map((v) => `<${t} style="${st}border:1px solid #999;padding:4px">${esc(v)}</${t}>`)
+                .join('') +
+              '</tr>'
+            );
+          })
+          .join('');
+        dlFile(
+          fname() + '.xls',
+          'application/vnd.ms-excel',
+          `<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><\/head><body><h3>Kas'in Aja - ${esc(D.kelas)} - ${esc(S.t)}</h3><table style="border-collapse:collapse">${body}</table><\/body><\/html>`,
+        );
+      };
+
+      /* ===== AKUN ===== */
+      function setMsg(id, text, ok) {
+        const e = $(id);
+        e.textContent = text;
+        e.style.color = ok ? 'var(--blue)' : 'var(--red)';
+      }
+      $('.chip').onclick = () => show('akun');
+      $('#aCopy').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(username);
+          toast('Username disalin');
+        } catch (e) {
+          toast('Username kamu: ' + username);
+        }
+      };
+      async function makeCard(withLogo) {
+        const c = document.createElement('canvas'),
+          g = c.getContext('2d');
+        c.width = 900;
+        c.height = 480;
+        g.fillStyle = '#fff';
+        g.fillRect(0, 0, 900, 480);
+        g.fillStyle = '#2563eb';
+        g.fillRect(0, 0, 900, 14);
+        if (withLogo)
+          await new Promise((done) => {
+            const img = new Image();
+            img.onload = () => {
+              g.drawImage(
+                img,
+                40,
+                50,
+                360,
+                Math.round((360 * img.naturalHeight) / img.naturalWidth),
+              );
+              done();
+            };
+            img.onerror = done;
+            img.src = 'logo-kasin-aja.png';
+          });
+        g.fillStyle = '#6b7280';
+        g.font = '600 24px system-ui, sans-serif';
+        g.fillText('KARTU AKUN', 40, 235);
+        g.fillStyle = '#111827';
+        g.font = '700 54px system-ui, sans-serif';
+        g.fillText(username, 40, 305, 820);
+        g.fillStyle = '#6b7280';
+        g.font = '20px system-ui, sans-serif';
+        g.fillText("Username untuk masuk ke Kas'in Aja", 40, 350);
+        g.fillText('Dicetak: ' + new Date().toLocaleDateString('id-ID'), 40, 380);
+        g.fillText('Password tidak dicantumkan. Simpan password di tempat yang aman.', 40, 435);
+        return c;
+      }
+      const toPng = (c) =>
+        new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('png'))), 'image/png'));
+      $('#aCard').onclick = async () => {
+        let blob;
+        try {
+          blob = await toPng(await makeCard(true));
+        } catch (e) {
+          blob = await toPng(await makeCard(false)); // jika logo diblokir (mis. dibuka via file://)
+        }
+        dlFile('kartu-akun-' + username + '.png', 'image/png', blob);
+      };
+
+      $('#nUBtn').onclick = async () => {
+        const u = $('#nU').value.trim().toLowerCase(),
+          btn = $('#nUBtn');
+        if (!USER_RE.test(u)) return setMsg('#nUMsg', USER_MSG);
+        if (u === username) return setMsg('#nUMsg', 'Itu sudah username kamu saat ini');
+        btn.disabled = true;
+        try {
+          const taken = await sb.rpc('username_taken', { p_username: u });
+          if (taken.error) throw taken.error;
+          if (taken.data) throw new Error('Username sudah dipakai');
+          const r = await sb.from('profiles').update({ username: u }).eq('id', me);
+          if (r.error) throw r.error;
+          username = u;
+          $('#who').textContent = u;
+          $('#aUser').textContent = u;
+          $('#nU').value = '';
+          setMsg('#nUMsg', 'Berhasil. Mulai sekarang masuk dengan username: ' + u, true);
+          toast('Username diganti');
+        } catch (e) {
+          setMsg('#nUMsg', friendly(e));
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      $('#nPBtn').onclick = async () => {
+        const cp = $('#cp').value,
+          np = $('#np').value,
+          btn = $('#nPBtn');
+        if (!cp) return setMsg('#nPMsg', 'Isi password saat ini');
+        if (np.length < 6) return setMsg('#nPMsg', 'Password baru minimal 6 karakter');
+        if (np !== $('#np2').value) return setMsg('#nPMsg', 'Password baru tidak sama');
+        btn.disabled = true;
+        try {
+          const em = await sb.rpc('login_email', { p_username: username });
+          if (em.error) throw em.error;
+          const chk = await sb.auth.signInWithPassword({ email: em.data, password: cp });
+          if (chk.error) throw new Error('Password saat ini salah');
+          const r = await sb.auth.updateUser({ password: np });
+          if (r.error) throw r.error;
+          ['#cp', '#np', '#np2'].forEach((x) => ($(x).value = ''));
+          hidePw();
+          setMsg('#nPMsg', 'Password berhasil diganti.', true);
+          toast('Password diganti');
+        } catch (e) {
+          setMsg('#nPMsg', friendly(e));
+        } finally {
+          btn.disabled = false;
+        }
+      };
+
+      /* ===== START ===== */
+      (async () => {
+        if (!sb)
+          return ($('#err').textContent = configured
+            ? 'Library Supabase gagal dimuat. Periksa internet.'
+            : NOT_READY);
+        try {
+          const { data } = await sb.auth.getSession();
+          if (data.session) await start(data.session.user);
+        } catch (e) {
+          $('#err').textContent = friendly(e);
+        }
+      })();
+    </script>
+  </body>
+</html>
